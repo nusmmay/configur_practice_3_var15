@@ -1,0 +1,18 @@
+{
+  "program": [
+    {"op": "LOAD_CONST", "constant": 468, "address": 331},
+    {"op": "LOAD_INDIRECT", "pointer": 176, "destination": 41},
+    {
+      "op": "STORE_INDEXED",
+      "offset": 19,
+      "base_pointer": 854,
+      "source": 870
+    },
+    {
+      "op": "LESS_EQUAL",
+      "left": 801,
+      "result_pointer": 214,
+      "right": 871
+    }
+  ]
+}
