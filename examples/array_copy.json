@@ -1,0 +1,15 @@
+{
+  "program": [
+    {"op": "LOAD_CONST", "constant": 300, "address": 200},
+    {"op": "LOAD_CONST", "constant": 12, "address": 100},
+    {"op": "LOAD_CONST", "constant": 25, "address": 101},
+    {"op": "LOAD_CONST", "constant": 37, "address": 102},
+    {"op": "LOAD_CONST", "constant": 49, "address": 103},
+    {"op": "LOAD_CONST", "constant": 61, "address": 104},
+    {"op": "STORE_INDEXED", "offset": 0, "base_pointer": 200, "source": 100},
+    {"op": "STORE_INDEXED", "offset": 1, "base_pointer": 200, "source": 101},
+    {"op": "STORE_INDEXED", "offset": 2, "base_pointer": 200, "source": 102},
+    {"op": "STORE_INDEXED", "offset": 3, "base_pointer": 200, "source": 103},
+    {"op": "STORE_INDEXED", "offset": 4, "base_pointer": 200, "source": 104}
+  ]
+}
