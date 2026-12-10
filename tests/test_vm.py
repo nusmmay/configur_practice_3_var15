@@ -7,6 +7,22 @@ from src.interpreter import execute, run_program
 
 
 class AssemblerTests(unittest.TestCase):
+    def test_specification_intermediate_fields(self):
+        source = Path(__file__).parents[1] / "examples/specification.json"
+        document = json.loads(source.read_text(encoding="utf-8"))
+        records, _ = assemble_document(document)
+        expected = [
+            {"op": "LOAD_CONST", "opcode": 7,
+             "constant": 468, "address": 331},
+            {"op": "LOAD_INDIRECT", "opcode": 34,
+             "pointer": 176, "destination": 41},
+            {"op": "STORE_INDEXED", "opcode": 15,
+             "offset": 19, "base_pointer": 854, "source": 870},
+            {"op": "LESS_EQUAL", "opcode": 63,
+             "left": 801, "result_pointer": 214, "right": 871},
+        ]
+        self.assertEqual([record for record, _ in records], expected)
+
     def test_load_constant_encoding(self):
         _, code = assemble_instruction({
             "op": "LOAD_CONST", "constant": 468, "address": 331

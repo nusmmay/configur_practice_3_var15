@@ -31,9 +31,12 @@
       ]
     }
 
-Для LOAD_INDIRECT указываются поля pointer и destination.
-Для STORE_INDEXED — offset, base_pointer, source.
-Для LESS_EQUAL — left, result_pointer, right.
+Поля команд:
+
+- LOAD_CONST: constant, address.
+- LOAD_INDIRECT: pointer, destination.
+- STORE_INDEXED: offset, base_pointer, source.
+- LESS_EQUAL: left, result_pointer, right.
 
 ## Запуск ассемблера
 
