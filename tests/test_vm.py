@@ -1,5 +1,3 @@
-"""Tests for instruction encoding and virtual machine execution."""
-
 import json
 from pathlib import Path
 import unittest

@@ -1,5 +1,3 @@
-"""Execute assembled programs and save a CSV memory dump."""
-
 import argparse
 import csv
 import sys

@@ -1,5 +1,3 @@
-"""Assemble JSON programs into the variant 15 virtual machine bytecode."""
-
 import argparse
 import json
 import sys
