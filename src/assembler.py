@@ -1,3 +1,5 @@
+"""Ассемблер JSON-программ в машинный код учебной ВМ."""
+
 import argparse
 import json
 import sys
@@ -21,7 +23,7 @@ INSTRUCTIONS = {
 
 
 def pack_fields(opcode, values, fields, size):
-    """Pack opcode and operands into a little-endian instruction."""
+    """Упаковывает код операции и значения полей в байты команды."""
     packed = opcode
     shift = 6
     for (name, width), value in zip(fields, values):
@@ -35,7 +37,7 @@ def pack_fields(opcode, values, fields, size):
 
 
 def assemble_instruction(item):
-    """Validate and assemble one JSON instruction."""
+    """Проверяет JSON-команду и формирует запись и машинные байты."""
     if not isinstance(item, dict):
         raise ValueError("each instruction must be a JSON object")
     name = item.get("op")
@@ -53,7 +55,7 @@ def assemble_instruction(item):
 
 
 def assemble_document(document):
-    """Assemble a JSON program and return its records and machine code."""
+    """Преобразует JSON-программу в записи команд и общий машинный код."""
     if not isinstance(document, dict):
         raise ValueError("program file must contain a JSON object")
     instructions = document.get("program")
@@ -69,7 +71,7 @@ def assemble_document(document):
 
 
 def main(argv=None):
-    """Read JSON source and write the assembled binary file."""
+    """Обрабатывает аргументы CLI, читает JSON и сохраняет бинарный файл."""
     parser = argparse.ArgumentParser(description="Variant 15 VM assembler")
     parser.add_argument("source", help="JSON assembly source file")
     parser.add_argument("-o", "--output", required=True, help="binary output")

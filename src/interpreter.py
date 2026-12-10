@@ -1,3 +1,5 @@
+"""Интерпретатор команд и памяти учебной виртуальной машины."""
+
 import argparse
 import csv
 import sys
@@ -11,7 +13,7 @@ OPCODES = {definition[0]: (name, *definition[1:])
 
 
 def decode_instruction(memory, address):
-    """Decode one instruction from byte-valued memory."""
+    """Декодирует одну команду, начиная с указанного адреса памяти."""
     opcode = memory.get(address, 0) & 0x3F
     if opcode not in OPCODES:
         raise ValueError(f"unknown opcode {opcode} at byte {address}")
@@ -27,7 +29,7 @@ def decode_instruction(memory, address):
 
 
 def execute(name, fields, memory):
-    """Execute one decoded instruction against shared memory."""
+    """Выполняет декодированную команду и изменяет общую память."""
     if name == "LOAD_CONST":
         memory[fields["address"]] = fields["constant"]
     elif name == "LOAD_INDIRECT":
@@ -45,7 +47,7 @@ def execute(name, fields, memory):
 
 
 def run_program(binary, start, end):
-    """Execute bytecode and return memory and the instruction count."""
+    """Исполняет программу и возвращает дамп диапазона и число команд."""
     memory = dict(enumerate(binary))
     pc = 0
     steps = 0
@@ -60,7 +62,7 @@ def run_program(binary, start, end):
 
 
 def parse_range(value):
-    """Parse an inclusive memory range written as START:END."""
+    """Разбирает включительный диапазон адресов вида НАЧАЛО:КОНЕЦ."""
     try:
         start_text, end_text = value.split(":", maxsplit=1)
         start, end = int(start_text), int(end_text)
@@ -74,7 +76,7 @@ def parse_range(value):
 
 
 def write_dump(path, memory):
-    """Write address and value columns to a CSV file."""
+    """Записывает адреса и значения ячеек в CSV-файл."""
     with Path(path).open("w", newline="", encoding="utf-8") as stream:
         writer = csv.writer(stream)
         writer.writerow(("address", "value"))
@@ -82,7 +84,7 @@ def write_dump(path, memory):
 
 
 def main(argv=None):
-    """Run a binary program and write its requested memory range."""
+    """Обрабатывает аргументы CLI, запускает код и сохраняет CSV-дамп."""
     parser = argparse.ArgumentParser(
         description="Variant 15 VM interpreter"
     )
