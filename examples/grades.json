@@ -1,0 +1,25 @@
+{
+  "program": [
+    {"op": "LOAD_CONST", "constant": 500, "address": 400},
+    {"op": "LOAD_CONST", "constant": 4, "address": 1000},
+    {"op": "LOAD_CONST", "constant": 7, "address": 1001},
+    {"op": "LOAD_CONST", "constant": 9, "address": 1002},
+    {"op": "LOAD_CONST", "constant": 6, "address": 1003},
+    {"op": "LOAD_CONST", "constant": 8, "address": 1004},
+    {"op": "LOAD_CONST", "constant": 5, "address": 1100},
+    {"op": "LOAD_CONST", "constant": 6, "address": 1101},
+    {"op": "LOAD_CONST", "constant": 9, "address": 1102},
+    {"op": "LOAD_CONST", "constant": 7, "address": 1103},
+    {"op": "LOAD_CONST", "constant": 8, "address": 1104},
+    {"op": "LOAD_CONST", "constant": 1300, "address": 1200},
+    {"op": "LOAD_CONST", "constant": 1301, "address": 1201},
+    {"op": "LOAD_CONST", "constant": 1302, "address": 1202},
+    {"op": "LOAD_CONST", "constant": 1303, "address": 1203},
+    {"op": "LOAD_CONST", "constant": 1304, "address": 1204},
+    {"op": "LESS_EQUAL", "left": 1000, "result_pointer": 1200, "right": 1100},
+    {"op": "LESS_EQUAL", "left": 1001, "result_pointer": 1201, "right": 1101},
+    {"op": "LESS_EQUAL", "left": 1002, "result_pointer": 1202, "right": 1102},
+    {"op": "LESS_EQUAL", "left": 1003, "result_pointer": 1203, "right": 1103},
+    {"op": "LESS_EQUAL", "left": 1004, "result_pointer": 1204, "right": 1104}
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "program": [
+    {"op": "LOAD_CONST", "constant": 18, "address": 1000},
+    {"op": "LOAD_CONST", "constant": 30, "address": 1001},
+    {"op": "LOAD_CONST", "constant": 22, "address": 1002},
+    {"op": "LOAD_CONST", "constant": 25, "address": 1100},
+    {"op": "LOAD_CONST", "constant": 28, "address": 1101},
+    {"op": "LOAD_CONST", "constant": 22, "address": 1102},
+    {"op": "LOAD_CONST", "constant": 1300, "address": 1200},
+    {"op": "LOAD_CONST", "constant": 1301, "address": 1201},
+    {"op": "LOAD_CONST", "constant": 1302, "address": 1202},
+    {"op": "LESS_EQUAL", "left": 1000, "result_pointer": 1200, "right": 1100},
+    {"op": "LESS_EQUAL", "left": 1001, "result_pointer": 1201, "right": 1101},
+    {"op": "LESS_EQUAL", "left": 1002, "result_pointer": 1202, "right": 1102}
+  ]
+}
